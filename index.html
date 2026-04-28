@@ -1,0 +1,227 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif}
+.dash{background:linear-gradient(135deg,#e8f4f8 0%,#d4eaf7 50%,#c8e6f5 100%);border-radius:20px;padding:1.5rem;min-height:400px}
+.header{display:flex;flex-direction:column;align-items:center;gap:0.5rem;margin-bottom:1.5rem}
+.seal-emoji{font-size:56px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15))}
+.title{font-family:'Fredoka One',cursive;font-size:22px;color:#1a5c8a;letter-spacing:1px}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:white;border-radius:16px;padding:1rem;box-shadow:0 2px 12px rgba(26,92,138,0.1);margin-bottom:1.25rem}
+.stat-card{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stat-label{font-size:10px;font-weight:700;color:#5a8daa;text-transform:uppercase;letter-spacing:0.5px;text-align:center}
+.stat-value{font-family:'Fredoka One',cursive;font-size:26px;color:#1a5c8a}
+.stat-sub{font-size:10px;color:#7aabc4;font-weight:600}
+.progress-bar-wrap{width:100%;background:#ddf0fa;border-radius:20px;height:10px;margin-top:4px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#3aa0d4,#1a5c8a);border-radius:20px;transition:width 0.4s ease}
+.pct-text{font-family:'Fredoka One',cursive;font-size:18px;color:#1a5c8a}
+.divider{width:1px;background:#e0f0f8;align-self:stretch}
+.sections{display:flex;flex-direction:column;gap:10px}
+.section-block{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(26,92,138,0.08)}
+.section-header{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;cursor:pointer;user-select:none;transition:background 0.15s}
+.section-header:hover{background:#f0f8fd}
+.section-title{font-family:'Fredoka One',cursive;font-size:16px;color:#1a5c8a;display:flex;align-items:center;gap:8px}
+.section-badge{font-size:11px;font-weight:700;background:#ddf0fa;color:#3a8ab5;padding:2px 8px;border-radius:20px}
+.section-arrow{font-size:14px;color:#7aabc4;transition:transform 0.2s;display:inline-block}
+.section-arrow.open{transform:rotate(180deg)}
+.section-body{display:none;border-top:1px solid #e8f4fb;padding:0.75rem 1.1rem}
+.section-body.open{display:block}
+.exam-list{display:flex;flex-direction:column;gap:6px}
+.exam-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:10px;cursor:pointer;transition:background 0.15s;border:1.5px solid #e8f4fb}
+.exam-item:hover{background:#f5fbff}
+.exam-item.checked{background:#e6f9ef;border-color:#a8e6c5}
+.exam-left{display:flex;align-items:center;gap:10px}
+.custom-cb{width:18px;height:18px;border-radius:5px;border:2px solid #aad4ea;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s}
+.custom-cb.checked{background:#2eb87a;border-color:#2eb87a}
+.checkmark{color:white;font-size:12px;font-weight:700;line-height:1}
+.exam-name{font-size:13px;font-weight:600;color:#2a5f7a}
+.exam-item.checked .exam-name{color:#1a7a4a}
+.exam-meta{display:flex;align-items:center;gap:6px}
+.min-score{font-size:10px;color:#7aabc4;font-weight:600;background:#f0f8fc;padding:2px 6px;border-radius:8px}
+.credit-badge{font-size:12px;font-weight:700;color:#3a8ab5;background:#ddf0fa;padding:2px 8px;border-radius:10px}
+.exam-item.checked .credit-badge{color:#1a7a4a;background:#c8f0dc}
+.section-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #ddf0fa}
+.footer-progress{font-size:12px;font-weight:700;color:#5a8daa}
+.footer-bar{flex:1;height:6px;background:#e8f4fb;border-radius:10px;margin:0 10px;overflow:hidden}
+.footer-fill{height:100%;background:linear-gradient(90deg,#3aa0d4,#1a5c8a);border-radius:10px;transition:width 0.3s ease}
+</style>
+
+<div class="dash">
+  <div class="header">
+    <div class="seal-emoji">🦭</div>
+    <div class="title">Operation Harbor Seal</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Credits Earned</div>
+      <div class="stat-value" id="total-val">0</div>
+      <div class="stat-sub">out of 90</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat-card">
+      <div class="stat-label">AP Credits</div>
+      <div class="stat-value" id="ap-val">0</div>
+      <div class="stat-sub">out of 45</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat-card">
+      <div class="stat-label">CLEP Credits</div>
+      <div class="stat-value" id="clep-val">0</div>
+      <div class="stat-sub">out of 31</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat-card">
+      <div class="stat-label">DE Credits</div>
+      <div class="stat-value" id="de-val">0</div>
+      <div class="stat-sub">out of 14</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat-card">
+      <div class="stat-label">Progress</div>
+      <div class="pct-text" id="pct-val">0%</div>
+      <div class="progress-bar-wrap" style="width:80px">
+        <div class="progress-bar-fill" id="pct-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sections">
+    <div class="section-block">
+      <div class="section-header" onclick="toggleSection('ap')">
+        <div class="section-title">🎓 AP Exams <span class="section-badge">45 credits total</span></div>
+        <span class="section-arrow" id="ap-arrow">▼</span>
+      </div>
+      <div class="section-body" id="ap-body">
+        <div class="exam-list" id="ap-list"></div>
+        <div class="section-footer">
+          <div class="footer-progress" id="ap-footer">0 / 45 credits</div>
+          <div class="footer-bar"><div class="footer-fill" id="ap-fbar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-header" onclick="toggleSection('clep')">
+        <div class="section-title">📚 CLEP Exams <span class="section-badge">31 credits total</span></div>
+        <span class="section-arrow" id="clep-arrow">▼</span>
+      </div>
+      <div class="section-body" id="clep-body">
+        <div class="exam-list" id="clep-list"></div>
+        <div class="section-footer">
+          <div class="footer-progress" id="clep-footer">0 / 31 credits</div>
+          <div class="footer-bar"><div class="footer-fill" id="clep-fbar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-header" onclick="toggleSection('de')">
+        <div class="section-title">🏫 Dual Enrollment <span class="section-badge">14 credits total</span></div>
+        <span class="section-arrow" id="de-arrow">▼</span>
+      </div>
+      <div class="section-body" id="de-body">
+        <div class="exam-list" id="de-list"></div>
+        <div class="section-footer">
+          <div class="footer-progress" id="de-footer">0 / 14 credits</div>
+          <div class="footer-bar"><div class="footer-fill" id="de-fbar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const AP_EXAMS = [
+  {name:"AP African American Studies",minScore:3,credits:3},
+  {name:"AP Computer Science Principles",minScore:3,credits:4},
+  {name:"AP Lang",minScore:3,credits:3},
+  {name:"AP Calculus AB",minScore:3,credits:7},
+  {name:"AP Computer Science A",minScore:3,credits:4},
+  {name:"AP Statistics",minScore:4,credits:6},
+  {name:"AP Psychology",minScore:3,credits:3},
+  {name:"AP Physics 1",minScore:3,credits:4},
+  {name:"AP Physics 2",minScore:3,credits:4},
+  {name:"AP US Government",minScore:3,credits:4},
+  {name:"AP Microeconomics",minScore:3,credits:3},
+];
+const CLEP_EXAMS = [
+  {name:"Sociology",minScore:50,credits:3},
+  {name:"Analyzing and Interpreting Literature",minScore:50,credits:6},
+  {name:"Calculus",minScore:50,credits:6},
+  {name:"Biology",minScore:50,credits:8},
+  {name:"Chemistry",minScore:50,credits:8},
+];
+const DE_EXAMS = [
+  {name:"Anatomy & Physiology 1 (BMS 107) — SBCC",minScore:null,credits:4},
+  {name:"Anatomy & Physiology 2 (BMS 108) — SBCC",minScore:null,credits:4},
+  {name:"Communications (COMM 101) — SBCC",minScore:null,credits:3},
+  {name:"Psychology (PSYC 107) — El Camino",minScore:null,credits:3},
+];
+
+const state = {ap:{},clep:{},de:{}};
+const TOTALS = {ap:45,clep:31,de:14};
+
+function buildList(containerId,exams,type){
+  const el=document.getElementById(containerId);
+  el.innerHTML='';
+  exams.forEach((ex,i)=>{
+    const checked=state[type][i]||false;
+    const div=document.createElement('div');
+    div.className='exam-item'+(checked?' checked':'');
+    div.onclick=()=>toggle(type,i,exams);
+    div.innerHTML=`<div class="exam-left">
+      <div class="custom-cb${checked?' checked':''}"><span class="checkmark">${checked?'✓':''}</span></div>
+      <span class="exam-name">${ex.name}</span>
+    </div>
+    <div class="exam-meta">
+      ${ex.minScore!==null?`<span class="min-score">min ${ex.minScore}+</span>`:''}
+      <span class="credit-badge">+${ex.credits} cr</span>
+    </div>`;
+    el.appendChild(div);
+  });
+}
+
+function toggle(type,idx,exams){
+  state[type][idx]=!state[type][idx];
+  buildList(type+'-list',exams,type);
+  updateStats();
+}
+
+function getCredits(type,exams){
+  return Object.entries(state[type]).reduce((s,[i,v])=>v?s+exams[parseInt(i)].credits:s,0);
+}
+
+function updateStats(){
+  const ap=getCredits('ap',AP_EXAMS);
+  const clep=getCredits('clep',CLEP_EXAMS);
+  const de=getCredits('de',DE_EXAMS);
+  const total=ap+clep+de;
+  document.getElementById('ap-val').textContent=ap;
+  document.getElementById('clep-val').textContent=clep;
+  document.getElementById('de-val').textContent=de;
+  document.getElementById('total-val').textContent=total;
+  const pct=Math.round(total/90*100);
+  document.getElementById('pct-val').textContent=pct+'%';
+  document.getElementById('pct-bar').style.width=pct+'%';
+  document.getElementById('ap-footer').textContent=ap+' / '+TOTALS.ap+' credits';
+  document.getElementById('clep-footer').textContent=clep+' / '+TOTALS.clep+' credits';
+  document.getElementById('de-footer').textContent=de+' / '+TOTALS.de+' credits';
+  document.getElementById('ap-fbar').style.width=Math.round(ap/TOTALS.ap*100)+'%';
+  document.getElementById('clep-fbar').style.width=Math.round(clep/TOTALS.clep*100)+'%';
+  document.getElementById('de-fbar').style.width=Math.round(de/TOTALS.de*100)+'%';
+}
+
+function toggleSection(type){
+  const body=document.getElementById(type+'-body');
+  const arrow=document.getElementById(type+'-arrow');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  arrow.classList.toggle('open',!open);
+}
+
+buildList('ap-list',AP_EXAMS,'ap');
+buildList('clep-list',CLEP_EXAMS,'clep');
+buildList('de-list',DE_EXAMS,'de');
+updateStats();
+</script>
